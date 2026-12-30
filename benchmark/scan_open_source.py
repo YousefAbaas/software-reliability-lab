@@ -126,11 +126,11 @@ def sample_unflagged_files(root, repository, finding_paths, sample_size=10):
     for values in strata.values():
         values.sort(key=lambda item: item["selection_key"])
     per_stratum = sample_size // 2
-    selected = strata["production_source"][:per_stratum] + strata["tests_docs_examples"][:per_stratum]
+    selected = strata["production_source"][:per_stratum] + strata["other_python_files"][:per_stratum]
     if len(selected) < sample_size:
         remainder = (
             strata["production_source"][per_stratum:]
-            + strata["tests_docs_examples"][per_stratum:]
+            + strata["other_python_files"][per_stratum:]
         )
         remainder.sort(key=lambda item: item["selection_key"])
         selected.extend(remainder[: sample_size - len(selected)])
