@@ -77,6 +77,7 @@ A deterministic sample of **30 unflagged Python files** (10 from each repository
 - The controlled benchmark was rerun locally with the same dataset digest as the recorded CI run.
 - The pinned repository scan and AST sample audit have documented scripts and source revisions.
 - [historical source-repository GitHub Actions run 61](https://github.com/YousefAbaas/YousefAbaas/actions/runs/52374435101) completed successfully on 28 December 2026, before this standalone export.
+- The standalone repository's [unit-test workflow](https://github.com/YousefAbaas/software-reliability-lab/actions/runs/52849615651) passed on Python 3.11, 3.12, and 3.13 after the export.
 
 Run these commands from the standalone repository root:
 
