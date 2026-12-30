@@ -13,13 +13,13 @@ The prototype parses source with Python's standard-library Abstract Syntax Tree 
 
 - **SRL001 — Mutable defaults:** list, dictionary, and set literals or direct list(), dict(), and set() calls used as positional or keyword-only function defaults.
 - **SRL002 — Bare exception handlers:** except handlers with no exception type.
-- **SRL003 — Dynamic execution:** direct calls to the built-in names eval and exec.
-- **SRL004 — Shell-enabled subprocess:** selected direct calls on the subprocess module with a literal shell=True keyword.
+- **SRL003 — Dynamic execution spelling:** calls whose callee is a bare AST name spelled eval or exec; the core rule does not resolve whether the name is bound to the built-in.
+- **SRL004 — Shell-enabled subprocess spelling:** selected calls whose callee is an attribute of a bare name spelled subprocess and which contain the literal keyword shell=True; the core rule does not verify import provenance.
 
 Each finding includes a relative path, line number, stable rule identifier, severity, and explanation. The analyser does not import or execute inspected files.
 
 ## 4. Verification strategy
-Unit tests cover positive examples for all rules, negative controls, keyword-only defaults, syntax-error handling, JSON output, and CLI exit behaviour. Fixtures are controlled examples for checking implementation behaviour, not a representative sample of production software.
+The expanded 22-case unit/CLI suite covers positive examples, negative controls, positional-only and keyword-only defaults, nested and asynchronous functions, supported subprocess method spellings, literal shell=True handling, syntax errors, mixed directory outcomes, cache-directory exclusions, JSON output, CLI exit behaviour, and the property that inspected source is not executed. Fixtures are controlled examples for checking implementation behaviour, not a representative sample of production software.
 
 ## 5. Empirical evaluation protocol
 Before making claims about detection quality, a future evaluation should:
@@ -59,7 +59,7 @@ This is a personal engineering prototype and study note. AI-assisted tools suppo
 
 A reproducible, labelled micro-benchmark is provided in the benchmark directory. It generates 32 isolated Python source cases: four positive and four negative controls for each of the four implemented rule categories. The runner compares the prototype with pinned versions of Ruff and Bandit, using explicit rule mappings and reporting TP, FP, FN, TN, precision, recall, and F1 where a direct comparison is available. The Ruff mapping includes both S102 (exec) and S307 (eval) for SRL003; both must be enabled for a fair comparison.
 
-The benchmark deliberately marks Bandit comparisons as not comparable for mutable defaults and bare except handlers, rather than counting missing Bandit rule coverage as a miss. The case-list SHA-256 digest, tool versions, raw JSON metrics, and a Markdown table are written by the runner. GitHub Actions is configured to run the tests and benchmark and upload the generated result files.
+The benchmark deliberately marks Bandit comparisons as not comparable for mutable defaults and bare except handlers, rather than counting missing Bandit rule coverage as a miss. The case-list SHA-256 digest, Python/platform/tool versions, aggregate metrics, per-case predictions, and a Markdown table are written by the runner. GitHub Actions runs the test matrix and the reproducibility evidence job, then uploads generated outputs as a run-specific artifact.
 
 This is an empirical test on a controlled, hand-labelled micro-benchmark. It is not yet a real-repository evaluation. The sample is small, labels are author-defined, and results cannot be generalised to arbitrary codebases. The next research phase should select public repositories at immutable commit hashes, define inclusion criteria before scanning, independently adjudicate findings, and report project-level limitations and metrics. See benchmark/README.md for the full protocol.
 
@@ -67,4 +67,9 @@ This is an empirical test on a controlled, hand-labelled micro-benchmark. It is 
 
 To complement the controlled micro-benchmark, the benchmark directory also contains an exploratory scan of three public Python repositories at pinned commit hashes: psf/requests, pallets/flask, and pallets/click. The script checks out each immutable revision and records findings from the prototype, Ruff, and Bandit, along with tool versions, per-rule counts, sample findings, runtimes, and parser errors.
 
-This real-code scan is descriptive, not a labelled accuracy study. No findings have been independently adjudicated, so counts cannot be used to calculate precision or recall or to claim that one analyser is better. The pinned revisions and execution instructions are documented in benchmark/README.md. GitHub Actions is configured to run both the controlled labelled benchmark and this exploratory scan, then upload the outputs.
+This real-code scan is descriptive, not a labelled accuracy study. The three-project corpus is a convenience corpus, not a probability sample. No findings have been independently adjudicated, so counts cannot be used to calculate precision or recall or to claim that one analyser is better. The pinned revisions and execution instructions are documented in benchmark/README.md. GitHub Actions runs the controlled labelled benchmark, this exploratory scan, and the bounded AST audit, then uploads the outputs.
+
+
+## 12. Research protocol and code review
+
+For the exact AST-level rule definitions, sampling-frame boundaries, comparator mappings, independent-review procedure, reproduction commands, and threats to validity, see [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md). The repository-level implementation audit and remaining engineering risks are recorded in [CODE_REVIEW.md](CODE_REVIEW.md).

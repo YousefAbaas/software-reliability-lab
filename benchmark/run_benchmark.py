@@ -125,6 +125,8 @@ def main():
         report = {
             "metadata": {
                 "python": platform.python_version(),
+                "platform": platform.platform(),
+                "label_source": "author-authored synthetic examples and negative controls; labels are not independently adjudicated",
                 "ruff": subprocess.check_output(["ruff", "--version"], text=True).strip(),
                 "bandit": subprocess.check_output(["bandit", "--version"], text=True).splitlines()[0],
                 "case_count": len(CASES),
@@ -149,6 +151,23 @@ def main():
                 labels = [row[2] for row in rows]
                 predicted = [int(row[0] in tool_predictions[category]) for row in rows]
                 report["results"][tool_name][category] = calculate_metrics(labels, predicted)
+
+        # Preserve case-level outcomes so the aggregate table can be audited.
+        report["case_results"] = []
+        for case_id, category, label, _source in CASES:
+            report["case_results"].append({
+                "case_id": case_id,
+                "rule": category,
+                "author_label": label,
+                "predictions": {
+                    "Software Reliability Lab": case_id in predictions["Software Reliability Lab"][category],
+                    "Ruff": case_id in predictions["Ruff"][category],
+                    "Bandit": (
+                        None if category not in BANDIT_RULES
+                        else case_id in predictions["Bandit"][category]
+                    ),
+                },
+            })
 
         (HERE / "results.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         lines = [

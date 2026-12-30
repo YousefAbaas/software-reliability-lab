@@ -18,8 +18,8 @@ The prototype uses Python's standard-library Abstract Syntax Tree (`ast`) parser
 |---|---|
 | SRL001 | Mutable list, dictionary, or set function defaults |
 | SRL002 | Bare `except:` exception handlers |
-| SRL003 | Direct calls to `eval()` and `exec()` |
-| SRL004 | Selected `subprocess` calls with literal `shell=True` |
+| SRL003 | Calls written with the bare callee name `eval` or `exec` (without symbol resolution) |
+| SRL004 | Selected calls written as `subprocess.<method>(..., shell=True)`; import provenance is not resolved |
 
 Each reported finding includes a rule identifier, source location, severity, and explanation. The analyser does not import or execute the inspected source files.
 
@@ -43,11 +43,11 @@ The three Flask outputs are candidate syntax matches, not confirmed bugs or vuln
 
 ### 4. Reproducibility record
 
-- 11 unit tests passed in the recorded local run.
+- The expanded suite contains 22 unit/CLI tests and is run in CI on Python 3.11, 3.12, and 3.13.
 - The fixture smoke test produced the four expected findings and zero analysis errors.
-- The 32-case benchmark was reproduced locally with the same dataset SHA-256 digest as the recorded CI run.
+- The CI evidence job runs the controlled benchmark, pinned repository scan, and bounded AST screen, and uploads the generated outputs.
 - Pinned repository revisions, tool versions, scripts, and output manifests are documented.
-- [GitHub Actions run 61](https://github.com/YousefAbaas/YousefAbaas/actions/runs/52374435101) completed successfully on 28 December 2026.
+- The current standalone CI workflow runs unit tests, a core-code lint check, the controlled benchmark, pinned scans, and uploads a run-specific evidence artifact.
 
 ### 5. Skills demonstrated
 
@@ -55,12 +55,14 @@ The project provides evidence of practical work in AST-based program analysis, r
 
 ### 6. Limitations and next step
 
-The prototype is intentionally narrow. It does not perform comprehensive data-flow, control-flow, taint, type, or interprocedural analysis. A syntax match does not by itself establish a software defect or exploitable vulnerability.
+The prototype is intentionally narrow. SRL003 does not resolve whether eval/exec names refer to built-ins; SRL004 does not verify that subprocess refers to the standard-library module. The analyser does not perform comprehensive import/name resolution, data-flow, control-flow, taint, type, or interprocedural analysis. A syntax match does not by itself establish a software defect or exploitable vulnerability.
 
 The next validation step is blinded independent review of the prepared file-rule sample and Flask candidates, followed by transparent agreement and disagreement reporting. Real-world precision and recall will remain unreported until an appropriate review and sampling design is complete.
 
 ### 7. Integrity statement
 
 This is a personal engineering study and research-stage prototype, not a peer-reviewed publication. AI-assisted tools supported selected implementation and editorial tasks. The applicant ran and checked the documented local workflows and is prepared to explain the implementation, evaluation design, results, and limitations.
+
+**Methodology and quality audit:** [Research protocol](RESEARCH_PROTOCOL.md) · [Code review](CODE_REVIEW.md).  
 
 **Source and supporting material:** [Project repository](https://github.com/YousefAbaas/software-reliability-lab) · [Study note](STUDY.md) · [Benchmark protocol](benchmark/README.md) · [Reproduced results](benchmark/REPRODUCED_RESULTS.md)

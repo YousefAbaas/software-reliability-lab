@@ -15,13 +15,13 @@
 **Software Reliability Lab** is a personal, research-stage Python static-analysis prototype built with the standard-library AST parser. It checks four defined code patterns and compares its behaviour with Ruff and Bandit.
 
 Recorded evidence:
-- **11** unit tests passed in the documented local run.
+- **22** unit/CLI tests are included in the expanded suite; CI covers Python 3.11, 3.12, and 3.13.
 - **32** labelled synthetic benchmark cases.
 - **3** public Python repositories scanned at pinned commits.
 - **30** unflagged files included in a bounded AST screening exercise.
 - Reproducible scripts, tool versions, source revisions, and CI records are documented.
 
-**Interpretation matters:** the perfect F1 scores apply only to the small, author-labelled synthetic benchmark. The repository scan is exploratory; findings are candidate rule matches, not confirmed vulnerabilities. The 30-file screen is not a recall estimate. Independent second-review remains pending.
+**Interpretation matters:** the perfect F1 scores apply only to the small, author-labelled synthetic benchmark. The repository scan is exploratory; findings are candidate rule matches, not confirmed vulnerabilities. The 30-file queue contains only files with no prototype finding of any rule; it is not a rule-specific recall sample. Independent second-review remains pending.
 
 ### 3 · Ability to explain and defend the work
 
@@ -36,6 +36,7 @@ The project materials document the research question, rule definitions, benchmar
 
 - [Project repository and study](https://github.com/YousefAbaas/software-reliability-lab)
 - [Technical committee brief](COMMITTEE_BRIEF.md)
+- [Research protocol](RESEARCH_PROTOCOL.md) · [Code review](CODE_REVIEW.md)
 - [Russian committee brief](COMMITTEE_BRIEF_RU.md)
 - [Presentation notes and likely questions](DEFENCE_NOTES.md)
 - [Portfolio website](https://yousefabaas.github.io/YousefAbaas/)

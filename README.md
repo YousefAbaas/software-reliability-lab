@@ -17,7 +17,7 @@
 | Project type | Personal engineering study and research-stage prototype |
 | Implementation | Python · standard-library AST · unittest |
 | Comparison tools | Ruff 0.17.8 · Bandit 1.9.4 |
-| Current evidence | 11 unit tests; 32 labelled micro-benchmark cases; three pinned open-source repositories; a 30-file AST sample audit |
+| Current evidence | 22 unit/CLI tests in the suite; 32 author-labelled synthetic cases; three pinned exploratory repositories; a 30-file bounded AST audit queue |
 | Validation status | Reproducible runs recorded; independent second-review and real-world accuracy estimates remain pending |
 
 > **Scope statement.** This project is a transparent engineering prototype, not a production security scanner or a peer-reviewed paper. Its rules identify selected syntax patterns for human review; a finding is not proof of a defect or vulnerability.
@@ -34,8 +34,8 @@ The project deliberately studies four narrow rules rather than claiming broad se
 |---|---|---|
 | **SRL001** | Mutable list, dictionary, or set function defaults | A shared default object can preserve state across calls |
 | **SRL002** | Bare `except:` handlers | Broad exception handling can hide unexpected failures |
-| **SRL003** | Direct calls to `eval()` or `exec()` | Dynamic execution requires careful control of the input and trust boundary |
-| **SRL004** | Selected `subprocess` calls with literal `shell=True` | Shell interpretation can create command-injection risk when inputs are untrusted |
+| **SRL003** | Calls written with the bare callee name `eval` or `exec` | Name binding is not resolved; shadowed names may match and aliases are outside scope |
+| **SRL004** | Selected calls written as `subprocess.<method>(..., shell=True)` | Import provenance is not resolved; the rule checks syntax, not whether the name is the standard-library module |
 
 The analyser parses source with Python's standard-library `ast` module. It does not import or execute inspected project files. The rules are syntax-level heuristics; aliases, wrappers, control/data flow, and interprocedural behaviour are not comprehensively analysed.
 
@@ -68,13 +68,13 @@ The three Flask results are **candidate rule matches**, not established defects 
 
 ### Bounded AST audit of unflagged files
 
-A deterministic sample of **30 unflagged Python files** (10 from each repository) was parsed and screened. The recorded run reported zero in-scope AST candidates and zero parse errors. The resolver covers imports and selected simple module-level aliases only. This limited screen does **not** establish that the repositories contain no false negatives and must not be presented as a recall estimate.
+A deterministic sample of **30 unflagged Python files** (10 from each repository) was parsed and screened. The recorded run reported zero in-scope AST candidates and zero parse errors. The second-pass script resolves only selected simple imports and module-level aliases. The sample contains only files with no finding from any prototype rule; it is not a rule-specific probability sample. The screen does **not** establish that the repositories contain no false negatives and must not be presented as a recall estimate.
 
 ## 4. Reproducibility and engineering checks
 
-- **11 unit tests passed** in the recorded local run.
+- The expanded suite contains **22 unit/CLI tests**; the current CI workflow runs them on Python 3.11, 3.12, and 3.13.
 - The fixture smoke test produced the four expected rule findings and zero analysis errors.
-- The controlled benchmark was rerun locally with the same dataset digest as the recorded CI run.
+- The CI evidence job runs the controlled benchmark, pinned repository scan, and bounded AST screen, then uploads JSON/Markdown results as a run-specific artifact.
 - The pinned repository scan and AST sample audit have documented scripts and source revisions.
 - [historical source-repository GitHub Actions run 61](https://github.com/YousefAbaas/YousefAbaas/actions/runs/52374435101) completed successfully on 28 December 2026, before this standalone export.
 - The standalone repository's [unit-test workflow](https://github.com/YousefAbaas/software-reliability-lab/actions/runs/52849615651) passed on Python 3.11, 3.12, and 3.13 after the export.
@@ -111,8 +111,8 @@ Until then, the project makes **no claim of independently validated real-world p
 
 - [Committee brief — English](COMMITTEE_BRIEF.md)
 - [Committee brief — Russian](COMMITTEE_BRIEF_RU.md)
-- [Study note and research design](STUDY.md)
-- [Benchmark protocol](benchmark/README.md)
+- [Study note](STUDY.md) · [Research protocol and evidence boundaries](RESEARCH_PROTOCOL.md) · [Code review and quality audit](CODE_REVIEW.md)
+- [Benchmark protocol](benchmark/README.md) · [Technical presentation notes](DEFENCE_NOTES.md)
 - [Reproduced results and provenance](benchmark/REPRODUCED_RESULTS.md)
 - [Local Windows reproduction record](benchmark/LOCAL_REPRODUCTION_2026-12-28.md)
 - [Flask contextual review notes](adjudication/FLASK_CONTEXT_REVIEW.md)

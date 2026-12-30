@@ -9,6 +9,7 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import platform
 import subprocess
 import sys
 import tempfile
@@ -83,25 +84,38 @@ def count_custom(root):
 
 def sample_unflagged_files(root, repository, finding_paths, sample_size=10):
     """Select a reproducible stratified sample from parseable files without custom findings."""
-    strata = {"production_source": [], "tests_docs_examples": []}
+    strata = {"production_source": [], "other_python_files": []}
+    excluded = Counter()
     for path in sorted(root.rglob("*.py")):
         if any(part in {".git", ".venv", "venv", "__pycache__", "node_modules"} for part in path.parts):
+            excluded["excluded_directory"] += 1
             continue
         relative = path.relative_to(root).as_posix()
         if relative in finding_paths:
+            excluded["file_has_any_prototype_finding"] += 1
             continue
         try:
             raw = path.read_bytes()
+        except OSError:
+            excluded["unreadable_file"] += 1
+            continue
+        try:
             source = raw.decode("utf-8")
+        except UnicodeError:
+            excluded["non_utf8_file"] += 1
+            continue
+        try:
             ast.parse(source, filename=relative)
-        except (OSError, UnicodeError, SyntaxError):
+        except SyntaxError:
+            excluded["syntax_error"] += 1
             continue
         if not source.strip():
+            excluded["empty_file"] += 1
             continue
         key = hashlib.sha256(
             f"{repository['name']}@{repository['commit']}:{relative}".encode("utf-8")
         ).hexdigest()
-        stratum = "production_source" if relative.startswith("src/") else "tests_docs_examples"
+        stratum = "production_source" if relative.startswith("src/") else "other_python_files"
         strata[stratum].append({
             "path": relative,
             "stratum": stratum,
@@ -122,7 +136,9 @@ def sample_unflagged_files(root, repository, finding_paths, sample_size=10):
         selected.extend(remainder[: sample_size - len(selected)])
     selected.sort(key=lambda item: (item["stratum"], item["selection_key"]))
     return {
-        "sampling_method": "stratified deterministic SHA-256 ordering of repository@commit:path; up to half production src/ and half tests/docs/examples",
+        "sampling_method": "stratified deterministic SHA-256 ordering of repository@commit:path; up to half production src/ and half other Python files",
+        "sampling_frame_definition": "parseable, non-empty UTF-8 Python files with zero findings from any prototype rule; files with any finding are excluded from this audit queue",
+        "excluded_by_reason": dict(sorted(excluded.items())),
         "sample_size_requested": sample_size,
         "eligible_unflagged_file_count": sum(len(values) for values in strata.values()),
         "eligible_by_stratum": {name: len(values) for name, values in strata.items()},
@@ -153,6 +169,8 @@ def count_ruff(root):
                     "mapped_rule": RUFF_MAP[code],
                     "message": item.get("message"),
                 })
+    if exit_code not in (0, 1):
+        raise RuntimeError(f"Ruff failed with exit code {exit_code}")
     return {
         "exit_code": exit_code,
         "total_mapped_findings": sum(counts.values()),
@@ -179,6 +197,8 @@ def count_bandit(root):
                     "mapped_rule": BANDIT_MAP[code],
                     "message": item.get("issue_text"),
                 })
+    if exit_code not in (0, 1):
+        raise RuntimeError(f"Bandit failed with exit code {exit_code}")
     return {
         "exit_code": exit_code,
         "total_mapped_findings": sum(counts.values()),
@@ -189,7 +209,11 @@ def count_bandit(root):
 
 def main():
     report = {
-        "scope": "exploratory scan of pinned public repositories; findings are not adjudicated ground truth",
+        "scope": "exploratory scan of a small convenience corpus of pinned public repositories; findings are not adjudicated ground truth",
+        "corpus_selection": "illustrative convenience selection, not a probability sample or representative benchmark",
+        "python_version": platform.python_version(),
+        "platform": platform.platform(),
+        "git_version": subprocess.check_output(["git", "--version"], text=True).strip(),
         "repositories": [],
         "unflagged_sample_size_per_repository": 10,
         "ruff_configuration": "isolated; repository-specific Ruff configuration is ignored for cross-project consistency",

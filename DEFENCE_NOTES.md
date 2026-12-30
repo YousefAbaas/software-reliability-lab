@@ -4,7 +4,7 @@ These notes are for preparing a clear, technically accurate explanation. They ar
 
 ## 60-second explanation (English)
 
-> I developed Software Reliability Lab as a personal software-engineering study. It is a lightweight Python static-analysis prototype built on the standard AST parser. It checks four narrowly defined patterns: mutable function defaults, bare exception handlers, direct dynamic execution, and selected subprocess calls with shell enabled. I tested the rules on a small labelled benchmark and compared them with Ruff and Bandit. I also scanned three public Python repositories at fixed commits and recorded a reproducible CI workflow. The synthetic benchmark confirms behaviour on its selected examples, but it does not measure general real-world accuracy. The repository scans are descriptive, and independent adjudication is still pending. The main value of the project is the complete engineering process: defining rules, testing positive and negative cases, comparing tools, recording reproducible evidence, and stating limitations honestly.
+> I developed Software Reliability Lab as a personal software-engineering study. It is a lightweight Python static-analysis prototype built on the standard AST parser. It checks four narrowly defined syntax patterns: direct mutable literals/constructors in function defaults, bare exception handlers, calls written with the bare names eval/exec, and selected calls written as subprocess.<method>(..., shell=True). The last two checks do not perform full name or import resolution. I tested the rules on a small labelled benchmark and compared them with Ruff and Bandit. I also scanned three public Python repositories at fixed commits and recorded a reproducible CI workflow. The synthetic benchmark confirms behaviour on its selected examples, but it does not measure general real-world accuracy. The repository scans are descriptive, and independent adjudication is still pending. The main value of the project is the complete engineering process: defining rules, testing positive and negative cases, comparing tools, recording reproducible evidence, and stating limitations honestly.
 
 ## 60-second explanation (Russian)
 
@@ -18,7 +18,7 @@ The purpose is not to replace established tools. The prototype is a focused lear
 
 ### 2. Do the F1 scores of 1.000 mean the tool is 100% accurate?
 
-No. The controlled dataset contains only 32 hand-authored cases, with four positive and four negative cases per rule. The scores describe those selected examples only. They cannot be generalised to arbitrary repositories.
+No. The controlled dataset contains only 32 hand-authored cases, with four positive and four negative cases per rule. The labels are author-defined and the comparator mappings are approximate, so the scores only confirm behaviour on those selected cases. The scores describe those selected examples only. They cannot be generalised to arbitrary repositories.
 
 ### 3. Did the scan discover three vulnerabilities in Flask?
 
@@ -26,17 +26,21 @@ No. It reported three candidate syntax matches. Two involve dynamic execution in
 
 ### 4. Why were only three repositories scanned?
 
-This is an initial exploratory corpus chosen to test the end-to-end workflow on pinned public projects. It is not a representative sample of Python software. A stronger study would define broader inclusion criteria and a defensible sampling strategy before scanning.
+This is a small convenience corpus chosen to test the end-to-end workflow on pinned public projects. It is not a probability sample or representative of Python software. A stronger study would define broader inclusion criteria and a defensible sampling strategy before scanning.
 
-### 5. What does the 30-file AST audit establish?
+### 5. Does the analyser resolve aliases and know that eval/exec are built-ins?
+
+No. The current SRL003 check matches calls whose callee is a bare AST name spelled eval or exec; it does not resolve bindings. SRL004 matches a selected attribute spelling under the name subprocess but does not verify the import. Alias and provenance resolution are future work, not current capabilities.
+
+### 6. What does the 30-file AST audit establish?
 
 It establishes only that the bounded AST screen did not identify an in-scope candidate in those 30 selected files, under the implemented alias-resolution scope. It does not prove the absence of false negatives and is not a recall estimate.
 
-### 6. What is the next research step?
+### 7. What is the next research step?
 
 Complete blinded independent review of the prepared file-rule sample and candidate findings, report raw agreement and Cohen's kappa where meaningful, preserve disagreements, and then design a rule-specific sample that can support a defensible real-world evaluation.
 
-### 7. Was AI used during development?
+### 8. Was AI used during development?
 
 Answer transparently: AI-assisted tools supported selected coding and documentation tasks. Explain which parts you personally understand, tested, reproduced, and can demonstrate. Do not imply that every line was written without assistance.
 
