@@ -1,10 +1,11 @@
 # Latest standalone verification — 30 December 2026
 
-- **GitHub Actions run:** [verification run 4](https://github.com/YousefAbaas/software-reliability-lab/actions/runs/52851064558)
-- **Run ID:** `52851064558`
-- **Verified source commit:** `8898ac90cd4160a8446332ba9d04c2ea881fdca9`
-- **Evidence artifact ID:** `18282426029`
-- **Artifact name:** `software-reliability-lab-evidence-52851064558`
+- **GitHub Actions run:** [verification run 5](https://github.com/YousefAbaas/software-reliability-lab/actions/runs/52851379720)
+- **Run ID:** `52851379720`
+- **Verified source commit:** `eacf2f6362b849dae3a1363e78f25c12fd2d9f04`
+- **Evidence artifact ID:** `18281738325`
+- **Artifact name:** `software-reliability-lab-evidence-52851379720`
+- **Artifact digest (SHA-256):** `34bb5c21f91be22cb88a13ccb061ed833807a8c19a167386b08da0891dad5c1e`
 - **Environment:** Python 3.11.18, Linux x86_64
 - **Comparison tools:** Ruff 0.17.8; Bandit 1.9.4
 - **Controlled corpus:** 32 author-labelled cases; SHA-256 `2a14bf3cfb4e49a4672188b57b64dddcc5afa34705a08f0cde121b25ec2f27b2`
