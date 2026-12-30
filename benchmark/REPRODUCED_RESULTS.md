@@ -1,4 +1,60 @@
-# Reproduced experimental results
+# Latest standalone verification — 30 December 2026
+
+- **GitHub Actions run:** [verification run 4](https://github.com/YousefAbaas/software-reliability-lab/actions/runs/52851064558)
+- **Run ID:** `52851064558`
+- **Verified source commit:** `8898ac90cd4160a8446332ba9d04c2ea881fdca9`
+- **Evidence artifact ID:** `18282426029`
+- **Artifact name:** `software-reliability-lab-evidence-52851064558`
+- **Environment:** Python 3.11.18, Linux x86_64
+- **Comparison tools:** Ruff 0.17.8; Bandit 1.9.4
+- **Controlled corpus:** 32 author-labelled cases; SHA-256 `2a14bf3cfb4e49a4672188b57b64dddcc5afa34705a08f0cde121b25ec2f27b2`
+
+### Verification outcomes
+
+| Gate | Result |
+|---|---|
+| Compile Python files | Passed |
+| Unit/CLI test matrix — Python 3.11 | Passed |
+| Unit/CLI test matrix — Python 3.12 | Passed |
+| Unit/CLI test matrix — Python 3.13 | Passed |
+| Ruff lint of analyser and tests | Passed |
+| Controlled 32-case benchmark | Passed |
+| Pinned public-repository scan | Passed |
+| AST-aware screen of generated unflagged sample | Passed |
+| Upload of JSON/Markdown evidence artifact | Passed |
+
+The expanded unit/CLI suite contains **22 tests**. The successful CI workflow ran the test matrix and reproducibility evidence job, then retained the generated machine-readable reports in the linked run artifact.
+
+### Current controlled benchmark
+
+The CI rerun reproduced the previously documented per-rule results: the prototype and Ruff scored F1 = 1.000 on each rule's four positive and four negative author-labelled examples. Bandit scored F1 = 1.000 on the two comparable rule categories (SRL003 and SRL004); SRL001 and SRL002 remain N/A because the benchmark contains no corresponding Bandit checks. These scores only describe the 32 selected synthetic cases.
+
+### Current exploratory repository scan
+
+| Pinned repository | Prototype findings | Ruff findings | Bandit findings |
+|---|---:|---:|---:|
+| `psf/requests` | 0 | 0 | 0 |
+| `pallets/flask` | 3 | 2 | 2 |
+| `pallets/click` | 0 | 0 | 0 |
+
+The three Flask outputs remain candidate syntax matches, not confirmed defects or vulnerabilities. The scan recorded zero analyser parse errors for all three repositories. The corpus is a small convenience selection, not a probability sample.
+
+### Current bounded AST audit queue
+
+| Repository | Eligible unflagged files | Selected files | AST candidates | Parse errors |
+|---|---:|---:|---:|---:|
+| `psf/requests` | 36 | 10 | 0 | 0 |
+| `pallets/flask` | 77 | 10 | 0 | 0 |
+| `pallets/click` | 125 | 10 | 0 | 0 |
+| **Total** | **238** | **30** | **0** | **0** |
+
+The manifest records source hashes and exclusion counts. This frame contains only files with no finding from any prototype rule; it is not a rule-specific probability sample. The AST screen is an automated candidate-discovery aid, not an independent human review. It must not be used to estimate recall or to claim the absence of false negatives.
+
+**Independent review remains pending:** 120 file-by-rule review units and three Flask candidates are prepared for a second reviewer. No independent labels, inter-rater agreement, or adjudicated real-repository ground truth are claimed.
+
+---
+
+## Earlier reproduction record and detailed baseline
 
 ## Run provenance
 

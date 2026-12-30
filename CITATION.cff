@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use or discuss this software, please cite the project repository."
+type: software
+title: "Software Reliability Lab: Explainable Static Analysis for Python"
+authors:
+  - family-names: Abbas
+    given-names: Yousef
+url: "https://github.com/YousefAbaas/software-reliability-lab"
+abstract: >-
+  A student-led research-stage Python static-analysis prototype using the
+  standard-library AST module to identify four narrowly defined syntax
+  patterns. The repository includes unit tests, controlled synthetic
+  benchmarks, exploratory scans of pinned public repositories, and
+  documentation of scope and validity limitations.
+keywords:
+  - Python
+  - static analysis
+  - Abstract Syntax Tree
+  - software reliability
+  - secure coding
+  - reproducible research
