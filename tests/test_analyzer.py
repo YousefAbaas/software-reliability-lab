@@ -195,11 +195,15 @@ class CliTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "clean.py"
             path.write_text("def f(value=None):\n    return value\n", encoding="utf-8")
+            command = [
+                sys.executable,
+                str(ROOT / "analyzer.py"),
+                str(path),
+                "--format",
+                "json",
+            ]
             result = subprocess.run(
-                [sys.executable, str(ROOT / "analyzer.py"), str(path), "--format", "json"],
-                capture_output=True,
-                text=True,
-                check=False,
+                command, capture_output=True, text=True, check=False
             )
             self.assertEqual(result.returncode, 0)
             payload = json.loads(result.stdout)
@@ -209,11 +213,15 @@ class CliTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "broken.py"
             path.write_text("def broken(:\n", encoding="utf-8")
+            command = [
+                sys.executable,
+                str(ROOT / "analyzer.py"),
+                str(path),
+                "--format",
+                "json",
+            ]
             result = subprocess.run(
-                [sys.executable, str(ROOT / "analyzer.py"), str(path), "--format", "json"],
-                capture_output=True,
-                text=True,
-                check=False,
+                command, capture_output=True, text=True, check=False
             )
             self.assertEqual(result.returncode, 2)
             payload = json.loads(result.stdout)
