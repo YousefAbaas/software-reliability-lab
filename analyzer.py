@@ -62,14 +62,22 @@ class ReliabilityVisitor(ast.NodeVisitor):
 
     def visit_ExceptHandler(self, node: ast.ExceptHandler) -> None:
         if node.type is None:
-            self.add(node, "SRL002",
-                     "Bare except handler catches every exception, including system-exiting exceptions.")
+            self.add(
+                node,
+                "SRL002",
+                "Bare except handler catches every exception, "
+                "including system-exiting exceptions.",
+            )
         self.generic_visit(node)
 
     def visit_Call(self, node: ast.Call) -> None:
         if isinstance(node.func, ast.Name) and node.func.id in {"eval", "exec"}:
-            self.add(node, "SRL003",
-                     f"Direct call to {node.func.id}(): review input trust and execution boundaries.")
+            self.add(
+                node,
+                "SRL003",
+                f"Direct call to {node.func.id}(): review input trust "
+                "and execution boundaries.",
+            )
 
         if (isinstance(node.func, ast.Attribute)
                 and isinstance(node.func.value, ast.Name)
@@ -82,8 +90,12 @@ class ReliabilityVisitor(ast.NodeVisitor):
                 for kw in node.keywords
             )
             if shell_true:
-                self.add(node, "SRL004",
-                         f"subprocess.{node.func.attr}() uses shell=True; review command construction.")
+                self.add(
+                    node,
+                    "SRL004",
+                    f"subprocess.{node.func.attr}() uses shell=True; "
+                    "review command construction.",
+                )
         self.generic_visit(node)
 
 
@@ -115,7 +127,8 @@ def analyse_path(target: Path) -> tuple[list[Finding], list[str]]:
     for source_path in discover_python_files(target):
         try:
             source = source_path.read_text(encoding="utf-8")
-            findings.extend(analyse_source(source, source_path.relative_to(base).as_posix()))
+            relative_path = source_path.relative_to(base).as_posix()
+            findings.extend(analyse_source(source, relative_path))
         except (OSError, UnicodeError, SyntaxError) as exc:
             errors.append(f"{source_path}: {exc}")
     return sorted(findings), errors
@@ -123,7 +136,9 @@ def analyse_path(target: Path) -> tuple[list[Finding], list[str]]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Find selected Python reliability/security patterns using AST parsing."
+        description=(
+            "Find selected Python reliability/security patterns using AST parsing."
+        )
     )
     parser.add_argument("path", type=Path, help="Python file or directory to analyse")
     parser.add_argument("--format", choices=("text", "json"), default="text")
@@ -140,7 +155,10 @@ def main(argv: list[str] | None = None) -> int:
         }, indent=2))
     else:
         for item in findings:
-            print(f"{item.path}:{item.line}: {item.rule_id} [{item.severity}] {item.message}")
+            print(
+                f"{item.path}:{item.line}: {item.rule_id} "
+                f"[{item.severity}] {item.message}"
+            )
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         print(f"Summary: {len(findings)} finding(s), {len(errors)} error(s)")

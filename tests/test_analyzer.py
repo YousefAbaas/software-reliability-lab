@@ -27,10 +27,11 @@ class RuleTests(unittest.TestCase):
         )
 
     def test_immutable_default_is_ignored(self):
-        self.assertEqual(
-            self.rule_ids("def f(value=3, label='ok', enabled=False):\n    return value\n"),
-            [],
+        source = (
+            "def f(value=3, label='ok', enabled=False):\n"
+            "    return value\n"
         )
+        self.assertEqual(self.rule_ids(source), [])
 
     def test_bare_except(self):
         self.assertEqual(
@@ -93,7 +94,11 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(self.rule_ids(source), ["SRL001", "SRL001"])
 
     def test_assigned_mutable_default_alias_is_outside_rule_scope(self):
-        source = "DEFAULT_OPTIONS = []\ndef collect(options=DEFAULT_OPTIONS):\n    return options\n"
+        source = (
+            "DEFAULT_OPTIONS = []\n"
+            "def collect(options=DEFAULT_OPTIONS):\n"
+            "    return options\n"
+        )
         self.assertEqual(self.rule_ids(source), [])
 
     def test_eval_name_is_a_syntactic_match_without_symbol_resolution(self):
@@ -171,11 +176,15 @@ class CliTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "sample.py"
             path.write_text("def f(value=[]):\n    return value\n", encoding="utf-8")
+            command = [
+                sys.executable,
+                str(ROOT / "analyzer.py"),
+                str(path),
+                "--format",
+                "json",
+            ]
             result = subprocess.run(
-                [sys.executable, str(ROOT / "analyzer.py"), str(path), "--format", "json"],
-                capture_output=True,
-                text=True,
-                check=False,
+                command, capture_output=True, text=True, check=False
             )
             self.assertEqual(result.returncode, 1)
             payload = json.loads(result.stdout)
