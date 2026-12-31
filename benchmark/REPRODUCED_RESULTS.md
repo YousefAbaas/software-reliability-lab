@@ -1,13 +1,13 @@
-# Latest source verification record — 30 December 2026
+# Latest full verification record — 31 December 2026
 
-This record captures the latest successful verification of the standalone source revision before this documentation refresh. The documentation-only refresh is itself checked by the subsequent GitHub Actions run.
+This entry records the latest completed full CI run for the source, test matrix, reproducibility pipeline, and independent-review package immediately before this report-only refresh. The documentation-only update is checked by the subsequent GitHub Actions run.
 
-- **GitHub Actions run:** [verification run 8](https://github.com/YousefAbaas/software-reliability-lab/actions/runs/52852788991)
-- **Run ID:** `52852788991`
-- **Verified source commit:** `0e776159ca499d7dbb97a84e4764113961ff2d5d`
-- **Evidence artifact ID:** `18283105944`
-- **Artifact name:** `software-reliability-lab-evidence-52852788991`
-- **Artifact digest (SHA-256):** `0ccc39215758b179e67a444b24212718cd13f6c19bb39717ec228992b0650928`
+- **GitHub Actions run:** [verification run 18](https://github.com/YousefAbaas/software-reliability-lab/actions/runs/52982326921)
+- **Run ID:** `52982326921`
+- **Verified source commit:** `e4941c8174a8e6beea8d211408dd674017e46fc4`
+- **Evidence artifact ID:** `18336562229`
+- **Artifact name:** `software-reliability-lab-evidence-52982326921`
+- **Artifact digest (SHA-256):** `3ea5f982b2cfbb98e5e5a5a8da5726c0a37bf73e5f6d4551b0dafeb29d16fc06`
 - **Environment:** Python 3.11.18, Linux x86_64
 - **Comparison tools:** Ruff 0.17.8; Bandit 1.9.4
 - **Controlled corpus:** 32 author-labelled cases; SHA-256 `2a14bf3cfb4e49a4672188b57b64dddcc5afa34705a08f0cde121b25ec2f27b2`

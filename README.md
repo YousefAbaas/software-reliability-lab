@@ -77,7 +77,7 @@ A deterministic sample of **30 unflagged Python files** (10 from each repository
 - The CI evidence job runs the controlled benchmark, pinned repository scan, and bounded AST screen, then uploads JSON/Markdown results as a run-specific artifact.
 - The pinned repository scan and AST sample audit have documented scripts and source revisions.
 - [historical source-repository GitHub Actions run 61](https://github.com/YousefAbaas/YousefAbaas/actions/runs/52374435101) completed successfully on 28 December 2026, before this standalone export.
-- The standalone repository's [latest recorded verification run (run 8)](https://github.com/YousefAbaas/software-reliability-lab/actions/runs/52852788991) passed on Python 3.11, 3.12, and 3.13 and completed the reproducibility-evidence job; see [the verification record](benchmark/REPRODUCED_RESULTS.md) for the run-specific artifact and results.
+- The standalone repository's [latest full verification run (run 18)](https://github.com/YousefAbaas/software-reliability-lab/actions/runs/52982326921) passed on Python 3.11, 3.12, and 3.13 and completed the reproducibility-evidence job; see [the verification record](benchmark/REPRODUCED_RESULTS.md) for the run-specific artifact and results.
 
 Run these commands from the standalone repository root:
 
