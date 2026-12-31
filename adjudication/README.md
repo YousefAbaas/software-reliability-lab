@@ -19,11 +19,12 @@ Use `REVIEWER_GUIDE.md` for operational TP/FP/FN/TN definitions and rule-specifi
 
 - `INDEPENDENT_REVIEW_INVITATION.md` — scope, reviewer profile, independence requirements, and deliverables.
 - `SECOND_REVIEW_FORM.md` — blind-review instructions and declaration.
-- `SECOND_REVIEW_SAMPLE.csv` — 120 file-by-rule review units from the 30-file sample.
+- `SECOND_REVIEW_SAMPLE.csv` — 120 file-by-rule review units with the source SHA-256 values prefilled.
+- `UNFLAGGED_SAMPLE_MANIFEST.csv` — pinned repository commits, file paths, file hashes, strata, and line counts used to verify the 30-file sample.
 - `SECOND_REVIEW_FLASK.csv` — three contextual candidates.
 - `calculate_agreement.py` — pre-adjudication raw agreement, Cohen's kappa, and confusion matrices.
 
-The CSV templates are blank by design. Do not populate them on behalf of an independent reviewer.
+Reviewer decision fields are blank by design; provenance fields in the unflagged sample CSV are prefilled. Do not enter review labels on behalf of an independent reviewer.
 
 ## Review protocol
 
