@@ -1,11 +1,13 @@
-# Latest standalone verification — 30 December 2026
+# Latest source verification record — 30 December 2026
 
-- **GitHub Actions run:** [verification run 5](https://github.com/YousefAbaas/software-reliability-lab/actions/runs/52851379720)
-- **Run ID:** `52851379720`
-- **Verified source commit:** `eacf2f6362b849dae3a1363e78f25c12fd2d9f04`
-- **Evidence artifact ID:** `18281738325`
-- **Artifact name:** `software-reliability-lab-evidence-52851379720`
-- **Artifact digest (SHA-256):** `34bb5c21f91be22cb88a13ccb061ed833807a8c19a167386b08da0891dad5c1e`
+This record captures the latest successful verification of the standalone source revision before this documentation refresh. The documentation-only refresh is itself checked by the subsequent GitHub Actions run.
+
+- **GitHub Actions run:** [verification run 8](https://github.com/YousefAbaas/software-reliability-lab/actions/runs/52852788991)
+- **Run ID:** `52852788991`
+- **Verified source commit:** `0e776159ca499d7dbb97a84e4764113961ff2d5d`
+- **Evidence artifact ID:** `18283105944`
+- **Artifact name:** `software-reliability-lab-evidence-52852788991`
+- **Artifact digest (SHA-256):** `0ccc39215758b179e67a444b24212718cd13f6c19bb39717ec228992b0650928`
 - **Environment:** Python 3.11.18, Linux x86_64
 - **Comparison tools:** Ruff 0.17.8; Bandit 1.9.4
 - **Controlled corpus:** 32 author-labelled cases; SHA-256 `2a14bf3cfb4e49a4672188b57b64dddcc5afa34705a08f0cde121b25ec2f27b2`
