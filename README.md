@@ -117,6 +117,7 @@ Until then, the project makes **no claim of independently validated real-world p
 - [Reproduced results and provenance](benchmark/REPRODUCED_RESULTS.md)
 - [Citation metadata](CITATION.cff)
 - [Local Windows reproduction record](benchmark/LOCAL_REPRODUCTION_2026-12-28.md)
+- [Independent review package](adjudication/README.md) — reviewer instructions, blinded CSV templates, and pinned source-hash manifest.
 - [Flask contextual review notes](adjudication/FLASK_CONTEXT_REVIEW.md)
 - [Second-review form and instructions](adjudication/SECOND_REVIEW_FORM.md)
 
