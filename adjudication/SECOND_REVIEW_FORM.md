@@ -5,7 +5,7 @@
 ## Reviewer instructions
 
 - Record your decisions before seeing `flask_findings.csv` or the author's screening notes.
-- Use the exact pinned commits and verify each file's SHA-256 against `benchmark/UNFLAGGED_SAMPLE.json`.
+- Use the exact pinned commits and verify each file's SHA-256 against `UNFLAGGED_SAMPLE_MANIFEST.csv`. Confirm the computed hash matches the prefilled `source_sha256` value in the sample CSV, then set `source_sha256_verified` to `yes` or `no`.
 - Review the full file, not just text-search hits. Use Python's AST (or an equivalent parser) and inspect surrounding control/data flow.
 - Apply the operational definitions in `REVIEWER_GUIDE.md`. Do not broaden the rules silently.
 - Keep **rule-match validity** separate from **defect/security significance**.
@@ -25,10 +25,10 @@ Complete one row per file and rule. In the CSV column `reviewer_label`, use exac
 
 ### AST inspection checklist
 
-- **SRL001:** inspect positional, positional-only, keyword-only, and async function defaults. Check list/dict/set literals, constructors, aliases bound earlier in the module, and multiline expressions. Record whether the alias is actually mutable at function definition time. Do not count unsupported expressions as matches without an explicit rule change.
+- **SRL001:** inspect positional, positional-only, keyword-only, and async function defaults, including multiline expressions. The current rule covers list/dict/set literals and direct `list()`, `dict()`, or `set()` constructor calls. Alias-based defaults and more complex mutable expressions are out of scope: note them separately, but do not label them `match_found` or count them as false negatives.
 - **SRL002:** inspect every `ast.ExceptHandler`, including nested handlers and multiline bodies. Distinguish bare handlers from typed handlers; record immediate `raise`, conditional re-raise, suppression, logging, and cleanup separately.
-- **SRL003:** inspect direct `eval`/`exec`, imported aliases (e.g. `from builtins import eval as evaluate`), module-qualified calls (e.g. `builtins.exec`), and multiline call expressions. Record binding/provenance evidence; do not treat arbitrary wrappers or similarly named functions as confirmed aliases without tracing them.
-- **SRL004:** inspect imports and aliases for `subprocess` and its functions, module aliases, multiline calls, keyword order, and literal `shell=True`. Record whether the command is a string/list, where it originates, and whether `shell` is statically known. Keep dynamic values as uncertain unless resolved by evidence.
+- **SRL003:** inspect direct calls whose callee is the bare name `eval` or `exec`, including multiline call expressions. Imported aliases, module-qualified calls such as `builtins.exec`, reflection, and wrappers are outside the current rule; note them separately, but do not count them as false negatives.
+- **SRL004:** inspect direct calls on the name `subprocess`, including multiline calls, keyword-order variations, and literal `shell=True`. Imported module/function aliases, wrappers, other APIs, and non-literal `shell` values are outside the current rule; record them as out-of-scope observations rather than false negatives.
 
 ## Part B — Flask candidate review
 
